@@ -24,7 +24,7 @@
   {#each stores as store (store.id)}
     <li>
       <a
-        class="store-badge btn btn--ghost"
+        class="store-badge"
         href={store.href}
         aria-label={$t.download.stores.openIn.replace('{store}', store.name)}
         target="_blank"
@@ -55,16 +55,17 @@
   }
 
   .store-badge {
+    display: inline-flex;
+    align-items: center;
     gap: 0.6rem;
     padding: 0.6rem 1rem;
+    border: 2px solid #000;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     text-decoration: none;
     color: inherit;
-  }
-
-  .store-badge:hover,
-  .store-badge:focus-visible {
-    background: #000;
-    color: #fff;
   }
 
   .store-badge:focus-visible {

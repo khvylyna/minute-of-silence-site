@@ -1,6 +1,7 @@
 <script>
   import snapcraftIcon from '../icons/snapcraft.svg?raw';
   import microsoftStoreIcon from '../icons/microsoft-store.svg?raw';
+  import { t } from '../i18n/index.js';
 
   const stores = [
     {
@@ -18,12 +19,14 @@
   ];
 </script>
 
+<p class="store-badges__title">{$t.download.stores.title}</p>
 <ul class="store-badges">
   {#each stores as store (store.id)}
     <li>
       <a
         class="store-badge btn btn--ghost"
         href={store.href}
+        aria-label={$t.download.stores.openIn.replace('{store}', store.name)}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -35,6 +38,13 @@
 </ul>
 
 <style>
+  .store-badges__title {
+    margin: 0 0 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
   .store-badges {
     display: flex;
     flex-wrap: wrap;

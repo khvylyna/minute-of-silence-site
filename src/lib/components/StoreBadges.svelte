@@ -3,89 +3,36 @@
   import microsoftStoreIcon from '../icons/microsoft-store.svg?raw';
   import { t } from '../i18n/index.js';
 
+  const withClasses = (svg) => svg.replace('<svg', '<svg class="w-6 h-6" aria-hidden="true"');
+
   const stores = [
     {
       id: 'microsoft-store',
       name: 'Microsoft Store',
       href: 'https://apps.microsoft.com/detail/9N6P3X0KDD5W',
-      icon: microsoftStoreIcon
+      icon: withClasses(microsoftStoreIcon)
     },
     {
       id: 'snapcraft',
       name: 'Snap Store',
       href: 'https://snapcraft.io/minute-of-silence',
-      icon: snapcraftIcon
+      icon: withClasses(snapcraftIcon)
     }
   ];
 </script>
 
-<p class="store-badges__title">{$t.download.stores.title}</p>
-<ul class="store-badges">
+<p class="text-xs uppercase tracking-wider mb-3">{$t.download.stores.title}</p>
+<div class="flex flex-wrap gap-3">
   {#each stores as store (store.id)}
-    <li>
-      <a
-        class="store-badge"
-        href={store.href}
-        aria-label={$t.download.stores.openIn.replace('{store}', store.name)}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span class="store-badge__icon" aria-hidden="true">{@html store.icon}</span>
-        <span class="store-badge__name">{store.name}</span>
-      </a>
-    </li>
+    <a
+      class="inline-flex items-center gap-3 px-4 py-2 border-2 border-solid border-black text-sm uppercase tracking-wider font-bold leading-tight no-underline"
+      href={store.href}
+      aria-label={$t.download.stores.openIn.replace('{store}', store.name)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {@html store.icon}
+      <span>{store.name}</span>
+    </a>
   {/each}
-</ul>
-
-<style>
-  .store-badges__title {
-    margin: 0 0 0.75rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .store-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .store-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.6rem 1rem;
-    border: 2px solid #000;
-    font-size: 0.8rem;
-    line-height: 1.2;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .store-badge:focus-visible {
-    outline: 3px solid #000;
-    outline-offset: 3px;
-  }
-
-  .store-badge__icon {
-    display: inline-flex;
-    width: 1.5rem;
-    height: 1.5rem;
-    flex: 0 0 1.5rem;
-  }
-
-  .store-badge__icon :global(svg) {
-    width: 100%;
-    height: 100%;
-  }
-
-  .store-badge__name {
-    font-weight: 700;
-  }
-</style>
+</div>

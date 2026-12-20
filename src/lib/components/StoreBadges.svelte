@@ -25,14 +25,17 @@
 <div class="flex flex-wrap gap-3">
   {#each stores as store (store.id)}
     <a
-      class="inline-flex items-center gap-3 px-4 py-2 border-2 border-solid border-black text-sm uppercase tracking-wider font-bold leading-tight no-underline"
+      class="inline-flex items-center gap-3 px-4 py-2 border-2 border-solid border-black text-left uppercase tracking-wider leading-tight no-underline"
       href={store.href}
       aria-label={$t.download.stores.openIn.replace('{store}', store.name)}
       target="_blank"
       rel="noopener noreferrer"
     >
       {@html store.icon}
-      <span>{store.name}</span>
+      <span>
+        <span class="block text-xs font-normal mb-1">{$t.download.stores.getItFrom}</span>
+        <span class="block text-sm font-bold">{store.name}</span>
+      </span>
     </a>
   {/each}
 </div>

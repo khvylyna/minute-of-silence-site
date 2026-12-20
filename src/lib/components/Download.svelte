@@ -1,6 +1,7 @@
 <script>
   import { release } from '../release.js';
   import { t } from '../i18n/index.js';
+  import StoreBadges from './StoreBadges.svelte';
 </script>
 
 <section id="download" class="section">
@@ -25,6 +26,9 @@
           <a href={$release?.htmlUrl ?? 'https://github.com/khvylyna/minute-of-silence/releases'} class="btn btn--primary mt-4 underline hover:underline-wavy" target="_blank">
             {$t.download.button}
           </a>
+          <div class="mt-4">
+            <StoreBadges />
+          </div>
         </div>
       </div>
     </div>

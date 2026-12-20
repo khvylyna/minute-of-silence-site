@@ -22,7 +22,7 @@
 </script>
 
 <p class="text-xs uppercase tracking-wider mb-3">{$t.download.stores.title}</p>
-<div class="flex flex-wrap gap-3">
+<div class="inline-grid grid-cols-1 md:grid-cols-2 gap-3">
   {#each stores as store (store.id)}
     <a
       class="inline-flex items-center gap-3 px-4 py-2 border-2 border-solid border-black text-left uppercase tracking-wider leading-tight no-underline"

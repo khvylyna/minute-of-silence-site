@@ -121,6 +121,7 @@
     "button": "Download from GitHub",
     "stores": {
       "title": "Also available in app stores",
+      "getItFrom": "Get it from",
       "openIn": "Open in {store}"
     }
   },

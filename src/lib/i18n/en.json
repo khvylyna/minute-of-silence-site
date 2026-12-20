@@ -118,7 +118,11 @@
     "size": "Size",
     "language": "Language",
     "languages": "Ukrainian, English",
-    "button": "Download from GitHub"
+    "button": "Download from GitHub",
+    "stores": {
+      "title": "Also available in app stores",
+      "openIn": "Open in {store}"
+    }
   },
   "faq": {
     "eyebrow": "Support",

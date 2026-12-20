@@ -118,7 +118,11 @@
     "size": "Розмір",
     "language": "Мова",
     "languages": "Українська, English",
-    "button": "Завантажити з GitHub"
+    "button": "Завантажити з GitHub",
+    "stores": {
+      "title": "Також доступно в магазинах застосунків",
+      "openIn": "Відкрити в {store}"
+    }
   },
   "faq": {
     "eyebrow": "Підтримка",

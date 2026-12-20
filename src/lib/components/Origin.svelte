@@ -12,10 +12,13 @@
 
     <div class="grid grid-2 gap-4 items-start">
       <div class="flex flex-col gap-4">
-        <div class="info-block">
-          <div class="info-block__title">{$t.origin.authorLabel}</div>
-          <div class="info-item">
-            <div class="info-item__value text-xl font-black uppercase">{$t.origin.authorName}</div>
+        <div class="profile-card">
+          <div class="profile-card__avatar">
+            <img src="/images/bohdan-hdal.jpg" alt={$t.origin.authorName} width="256" height="256" loading="lazy">
+          </div>
+          <div class="profile-card__meta">
+            <div class="profile-card__name">{$t.origin.authorName}</div>
+            <div class="profile-card__role">{$t.origin.authorLabel}</div>
           </div>
         </div>
         <div class="info-block">
